@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Manager App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>T2Y</h1>
+        
+        <div class="nav-buttons">
+            <button onclick="showDashboard()" id="btn-dash" class="active-btn">ഡാഷ്ബോർഡ്</button>
+            <button onclick="showHistory()" id="btn-hist">ഹിസ്റ്ററി</button>
+        </div>
+        
+        <div id="dashboard-view">
+            <div class="dashboard">
+                <div class="card income-card">
+                    <h3>Total Income</h3>
+                    <p id="total-income">Loading...</p>
+                </div>
+                <div class="card expense-card">
+                    <h3>Total Expense</h3>
+                    <p id="total-expense">Loading...</p>
+                </div>
+                <div class="card balance-card">
+                    <h3>Balance</h3>
+                    <p id="total-balance">Loading...</p>
+                </div>
+            </div>
+
+            <div class="forms">
+                <div class="form-group">
+                    <h3>Add Income</h3>
+                    <input type="text" id="income-desc" placeholder="വിവരണം (ഉദാ: Sales)">
+                    <input type="number" id="income-amount" placeholder="തുക">
+                    <button onclick="addTransaction('income')">Add Income</button>
+                </div>
+                <div class="form-group">
+                    <h3>Add Expense</h3>
+                    <input type="text" id="expense-desc" placeholder="വിവരണം (ഉദാ: Rent)">
+                    <input type="number" id="expense-amount" placeholder="തുക">
+                    <button onclick="addTransaction('expense')">Add Expense</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="history-view" style="display: none;">
+            <h2>Transaction History</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Type</th>
+                        <th>Amount (₹)</th>
+                    </tr>
+                </thead>
+                <tbody id="history-body">
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
